@@ -1,0 +1,21 @@
+# Build stage
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+
+# Root parent pom.xml aur common module copy karo
+COPY pom.xml .
+COPY common ./common
+
+# api-gateway ka pom aur source copy karo
+COPY api-gateway/pom.xml ./api-gateway/pom.xml
+COPY api-gateway/src ./api-gateway/src
+
+# Sirf api-gateway ko build karo (common dependency ke saath)
+RUN mvn -f api-gateway/pom.xml clean package -DskipTests
+
+# Run stage
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/api-gateway/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
