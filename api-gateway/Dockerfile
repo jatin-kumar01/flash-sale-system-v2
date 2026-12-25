@@ -10,8 +10,11 @@ COPY common ./common
 COPY api-gateway/pom.xml ./api-gateway/pom.xml
 COPY api-gateway/src ./api-gateway/src
 
-# Pehle common module ko install karo, phir api-gateway build karo
+# 1. Parent POM install karo (-N = non-recursive)
+RUN mvn -N install -DskipTests
+# 2. common module install karo
 RUN mvn -f common/pom.xml clean install -DskipTests
+# 3. api-gateway build karo
 RUN mvn -f api-gateway/pom.xml clean package -DskipTests
 
 # Run stage
