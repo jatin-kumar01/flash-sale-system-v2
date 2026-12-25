@@ -10,7 +10,8 @@ COPY common ./common
 COPY api-gateway/pom.xml ./api-gateway/pom.xml
 COPY api-gateway/src ./api-gateway/src
 
-# Sirf api-gateway ko build karo (common dependency ke saath)
+# Pehle common module ko install karo, phir api-gateway build karo
+RUN mvn -f common/pom.xml clean install -DskipTests
 RUN mvn -f api-gateway/pom.xml clean package -DskipTests
 
 # Run stage
