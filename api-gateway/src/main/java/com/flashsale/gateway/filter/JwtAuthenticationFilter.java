@@ -1571,9 +1571,13 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
                         return onError(exchange, HttpStatus.UNAUTHORIZED);
                     }
                 })
+//                .onErrorResume(ex -> {
+//                    log.warn("User validation error or account disabled/deleted for user ID: {}: {}", userId, ex.getMessage());
+//                    return onError(exchange, HttpStatus.UNAUTHORIZED);
+//                });
                 .onErrorResume(ex -> {
-                    log.warn("User validation error or account disabled/deleted for user ID: {}: {}", userId, ex.getMessage());
-                    return onError(exchange, HttpStatus.UNAUTHORIZED);
+                    log.warn("Auth validation call failed for user ID: {}: {}", userId, ex.getMessage());
+                    return onError(exchange, HttpStatus.SERVICE_UNAVAILABLE);
                 });
     }
 
