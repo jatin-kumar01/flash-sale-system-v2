@@ -29,30 +29,7 @@
 #      port: ${SPRING_REDIS_PORT:6379}
 #      password: ${SPRING_REDIS_PASSWORD:}
 #      timeout: 2000ms
-#
-#jwt:
-#  secret: ${JWT_SECRET}
-#  access-token-expiration-ms: 900000 # 15 minutes
-#  refresh-token-expiration-ms: 604800000 # 7 days
-#
-#eureka:
-#  instance:
-#    prefer-ip-address: true
-#    instance-id: ${spring.application.name}:${random.value}
-#  client:
-#    service-url:
-#      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
-#    register-with-eureka: true
-#    fetch-registry: true
-#
-#management:
-#  endpoints:
-#    web:
-#      exposure:
-#        include: health,info,metrics
-#  endpoint:
-#    health:
-#      show-details: always
+
 server:
   port: 8081
 
